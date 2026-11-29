@@ -1,0 +1,6 @@
+# the .pakz and its checksum are GitHub release assets, not repo files
+# (measured: ARDENS.pakz / GW_MAME.pakz / A800.zip are release assets)
+*.pakz
+*.pakz.sha256
+*.so
+.DS_Store
