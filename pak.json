@@ -1,16 +1,20 @@
 {
   "name": "GBUC",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "type": "EMU",
   "description": "Gamebuino Classic (ATmega328P, Nokia 5110 84x48) libretro core: plays .hex game images at full speed with mono audio. No SD-card emulation in v1.",
   "author": "Andrii Ivushkin",
   "repo_url": "https://github.com/wil-low/nextui-gbuc-pak",
   "release_filename": "GBUC.pakz",
   "changelog": {
+    "v1.0.1": "Added binaries for tg5050, my355, h700 (untested)",
     "v1.0.0": "Initial release"
   },
   "screenshots": [],
   "platforms": [
-    "tg5040"
+    "tg5040",
+    "tg5050",
+    "my355",
+    "h700"
   ]
 }
