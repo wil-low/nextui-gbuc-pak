@@ -56,12 +56,15 @@ NextUI — no reboot round-trip.
 
 ### v1 caveats (verbatim, plan.md §1/§7)
 
-- **No SD card emulation (read *and* write).** Deferred by decision (plan.md §12 **OD-8**, 2026-11-26):
-  no shipped title drives the card-select pin (PB2) active, and the `.SAV` files a card would hold are the
-  LOADER's EEPROM dumps — the app that writes them is not part of this pak. Game saves are covered by the
-  per-ROM `.SAV` file and by savestates. What the core does today with PB2 is **count** it (the
-  `sd cs=… active=…` column of its log line); §6.7's freeze notice is specified but not built. Design and
-  the reopen triggers: `doc/sdcard.md`.
+- **SD card emulation: read-only model shipped** (plan2-port P4b, plan.md §12 **OD-25**). The core
+  answers SD commands from a shared image `$SAVES_PATH/GBUC/SDCARD.IMG` (built by `tools/mksdimg.sh`
+  in the source repo): one SPI bus, two subscribers — the panel gates on CE/PC1, the card on CS/PB2.
+  It is the menu switch **"SD Card (Read-Only)"** (`gbuc_sd_enabled`) — the one axis the measurements
+  have not settled, so it ships as a switch and not a code default; measured on all three shipped
+  titles (240 frames each, A pressed): `sd cs=322 active=no`, zero card commands. **Writes are not
+  modelled** (P4c deferred) and the LOADER's `.SAV` EEPROM-dump path stays closed (OD-11: no
+  bootloader) — the core never writes the image. Game saves are covered by the per-ROM `.SAV` file
+  and by savestates. Design and the reopen triggers: `doc/sdcard.md`.
 - No battery/ADC telemetry, no I2C/TWI, no USART, no backlight control
   (brightness is NextUI's).
 - tg5040 only: no tg5050 / h700 builds.
