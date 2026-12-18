@@ -7,7 +7,7 @@
   "repo_url": "https://github.com/wil-low/nextui-gbuc-pak",
   "release_filename": "GBUC.pakz",
   "changelog": {
-    "v1.1.0": "Added TOP_CAP.HEX as a third shipped sample",
+    "v1.1.0": "GBUC 1.1.0 adds a read-only SD card: the core reads Saves/GBUC/SDCARD.IMG, and the menu option gbuc_sd_enabled controls it. The core fixes a carry swap in ADIW and SBIW that corrupted the guest's millis() counter. sd.c sizes the card image with lseek, because fstat needs GLIBC 2.33 and broke the audit gate. The build ships TOP_CAP.HEX as a third sample game, sourced from its build output.",
     "v1.0.1": "Added binaries for tg5050, my355, h700 (untested)",
     "v1.0.0": "Initial release"
   },
