@@ -20,7 +20,7 @@ point into that source repository.
 | System / tag | [Gamebuino Classic](http://legacy.gamebuino.com/Main_Page.html) / `GBUC` |
 | Platform | tg5040 |
 | Content | `Roms/Gamebuino Classic (GBUC)/` — `.hex`, 8+3 (DOS) names |
-| Ships | `GBUC.pakz` (release asset), `Emus/tg5040/GBUC.pak/`, two samples |
+| Ships | `GBUC.pakz` (release asset), `Emus/tg5040/GBUC.pak/`, three samples |
 | Debug log | `.userdata/tg5040/logs/GBUC.txt` |
 | Licence | MIT, Copyright (c) 2026 Andrii Ivushkin, derived from Simbuino (MIT) — see `NOTICE`, `THIRD-PARTY.md` |
 
@@ -30,8 +30,9 @@ point into that source repository.
 2. Reboot the device. NextUI's boot script unzips every `*.pakz` on the SD root,
    writes its log to `.userdata/tg5040/logs/GBUC.txt`, and deletes the archive.
 3. Games appear under `Games → tg5040 → Gamebuino Classic (GBUC)`.
-   The pak ships **two samples**: `BRAVERAT.HEX` and `MOUMOU.HEX`, copied byte-for-byte under
-   **8+3 (DOS) names**, which is the device's filename limit (plan.md §12 **OD-19**). Add your own `.hex`
+   The pak ships **three samples**: `BRAVERAT.HEX`, `MOUMOU.HEX` and `TOP_CAP.HEX` (a port of Top Cap —
+   Thunder Gryph Games, 2024), copied byte-for-byte under
+   **8+3 (DOS) names**, which is the device's filename limit (plan.md §12 **OD-19/OD-29**). Add your own `.hex`
    files to `Roms/Gamebuino Classic (GBUC)/` on the SD card, and keep those names 8+3 too — the legacy
    catalogue of downloadable Gamebuino Classic games is
    http://legacy.gamebuino.com/classic_games/index.html, and a `.hex` from there is exactly what this core
@@ -93,8 +94,9 @@ NextUI — no reboot round-trip.
 - The **Gamebuino library** the games are compiled against is **LGPL-3.0, © Aurélien Rodot** (its tree
   ships `lgpl-3.0.txt`). GBUC links **no** library code (libc + libm only, the §8 audit) and a `.hex` is
   a program *compiled from* that library, not a link of it (`THIRD-PARTY.md` §4/§5).
-- The two sample games in this pak — **`BRAVERAT.HEX` and `MOUMOU.HEX` — are the core author's own games**
-  (Andrii Ivushkin, plan.md §12 **OD-19**). They were published by their author on **GitHub only** — never
+- The sample games in this pak — **`BRAVERAT.HEX` and `MOUMOU.HEX` — are the core author's own games**
+  (Andrii Ivushkin, plan.md §12 **OD-19**); the third, **`TOP_CAP.HEX`**, is the author's own port of
+  Top Cap (Thunder Gryph Games, 2024, plan.md §12 **OD-29**). The OD-19 pair were published by their author on **GitHub only** — never
   on gamebuino.com — so the site's shared-creation terms (legal notice Art. 9) attach to nothing here, and
   shipping them in this pak is the author's own permission. The other corpus titles (`blocks.hex`,
   `a2k.hex`, `sndfx.ino.hex`) belong to their respective authors, are gate titles (plan.md §10.4) and are
